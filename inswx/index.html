@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime v2</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('59b2349684d902730f710b65f05ecb80.gif') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+    }
+
+    .overlay {
+      min-height: 100vh;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: #4da3ff;
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #2f8cff;
+      transform: scale(1.05);
+    }
+
+    .info {
+      display: none;
+      width: 100%;
+    }
+
+    .card {
+      max-width: 500px;
+      margin: auto;
+      background: rgba(30, 60, 120, 0.85);
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.6);
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MUSICA -->
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- HOME -->
+  <div class="overlay" id="home">
+    <div class="center">
+      <h1>Anime v2</h1>
+      <button onclick="entra()">Entra su Anime v2</button>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div class="overlay info" id="info">
+    <div class="card">
+      <h2>Benvenuto su Anime v2 💙</h2>
+      <p>
+        <strong>Anime v2</strong> è un server creato per fare nuove conoscenze,
+        stare in compagnia e, più importante di tutte,
+        <strong>sentirti a tuo agio</strong>.
+      </p>
+      <p><strong>Creato da:</strong> Dev - Astenersi</p>
+      <p><strong>Creato il:</strong> 12/01/2026</p>
+    </div>
+  </div>
+
+  <!-- BOTTONE MUSICA -->
+  <button class="music-btn" id="music-btn" onclick="toggleMusic()">🔊 Musica</button>
+
+  <script>
+    const music = document.getElementById('bg-music');
+    const btn = document.getElementById('music-btn');
+
+    function entra() {
+      document.getElementById('home').style.display = 'none';
+      document.getElementById('info').style.display = 'flex';
+    }
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.volume = 0.4;
+        music.play();
+        btn.innerText = '🔇 Musica';
+      } else {
+        music.pause();
+        btn.innerText = '🔊 Musica';
+      }
+    }
+  </script>
+
+</body>
+</html>
